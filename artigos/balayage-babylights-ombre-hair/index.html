@@ -3,21 +3,29 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Analytics e marketing: GA4 + Meta Pixel, carregados somente após consentimento (LGPD). -->
+    <!-- Analytics e marketing: Google Tag Manager (GA4) + Meta Pixel, só depois do consentimento (LGPD). -->
     <script>
       ;(function (w, d) {
+        var GTM_ID = 'GTM-KBDMST5G'
         var GA_ID = 'G-2PTK1V4789'
         var META_PIXEL_ID = '993258963369302'
         var CONSENT_KEY = 'melyssa-consent-v2'
-        var analyticsLoaded = false
+        var gtmLoaded = false
         var metaLoaded = false
 
         w.dataLayer = w.dataLayer || []
-        w.gtag =
-          w.gtag ||
-          function () {
-            w.dataLayer.push(arguments)
+
+        // Eventos enviados ao dataLayer. O GA4 é disparado pelas tags do contêiner GTM:
+        // crie acionadores de evento personalizado com estes nomes no painel.
+        function pushEvent(name, details) {
+          var payload = { event: name }
+          if (details) {
+            for (var key in details) {
+              if (Object.prototype.hasOwnProperty.call(details, key)) payload[key] = details[key]
+            }
           }
+          w.dataLayer.push(payload)
+        }
 
         function readConsent() {
           try {
@@ -57,11 +65,11 @@
 
               var href = link.getAttribute('href') || ''
               if (href.indexOf('wa.me') !== -1) {
-                w.gtag('event', 'generate_lead', { method: 'whatsapp', link_url: href })
+                pushEvent('generate_lead', { method: 'whatsapp', link_url: href })
               } else if (href.indexOf('instagram.com') !== -1) {
-                w.gtag('event', 'social_click', { method: 'instagram', link_url: href })
+                pushEvent('social_click', { method: 'instagram', link_url: href })
               } else if (href.indexOf('google.com/maps') !== -1) {
-                w.gtag('event', 'directions_click', { link_url: href })
+                pushEvent('directions_click', { link_url: href })
               }
             },
             true,
@@ -89,20 +97,20 @@
           )
         }
 
-        function loadAnalytics() {
-          if (analyticsLoaded) {
-            w['ga-disable-' + GA_ID] = false
-            return
-          }
-          analyticsLoaded = true
+        function loadGtm() {
+          w['ga-disable-' + GA_ID] = false
+
+          if (gtmLoaded) return
+          gtmLoaded = true
+
+          // Parte do snippet oficial do GTM: registra o início e carrega o contêiner.
+          w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
 
           var script = d.createElement('script')
           script.async = true
-          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID
           d.head.appendChild(script)
 
-          w.gtag('js', new Date())
-          w.gtag('config', GA_ID, { anonymize_ip: true })
           bindGaEvents()
         }
 
@@ -139,8 +147,7 @@
 
         function applyConsent(consent) {
           if (consent.analytics) {
-            w['ga-disable-' + GA_ID] = false
-            loadAnalytics()
+            loadGtm()
           } else {
             w['ga-disable-' + GA_ID] = true
           }
@@ -316,6 +323,17 @@
   <meta property="article:modified_time" content="2026-11-06" />
 </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KBDMST5G"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+        title="Google Tag Manager"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div id="app" data-page="article"><!--[--><header class="header is-scrolled" data-solid="true" data-v-5b192e6b><div class="header__inner container" data-v-5b192e6b><a class="brand" href="/" data-v-5b192e6b><span class="brand__mark" aria-hidden="true" data-v-5b192e6b><img src="/images/marca/melyssa-avatar-96.webp" srcset="/images/marca/melyssa-avatar-96.webp 96w, /images/marca/melyssa-avatar-160.webp 160w" sizes="38px" alt="" width="96" height="96" decoding="async" data-v-5b192e6b></span><span class="brand__text" data-v-5b192e6b><span class="brand__name" data-v-5b192e6b>Melyssa Finotti</span><span class="brand__role" data-v-5b192e6b>Cabeleireira</span></span></a><nav class="nav" aria-label="Navegação principal" data-v-5b192e6b><!--[--><a href="/" data-v-5b192e6b>Início</a><a href="/noivas/" data-v-5b192e6b>Noivas</a><a href="/penteados-para-eventos/" data-v-5b192e6b>Penteados</a><a href="/mechas-e-coloracao/" data-v-5b192e6b>Mechas | Coloração</a><a href="/#sobre" data-v-5b192e6b>Sobre</a><a href="/#espaco" data-v-5b192e6b>Espaço</a><a href="/artigos/" data-v-5b192e6b>Artigos</a><!--]--></nav><!----><a class="btn btn--primary btn--sm header__cta" href="https://wa.me/5521999554965?text=Ol%C3%A1%2C%20Melyssa!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20contar%20como%20funciona%3F" target="_blank" rel="noopener" data-cta="header" data-v-5b192e6b>Agendar horário</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" data-v-5b192e6b><span class="sr-only" data-v-5b192e6b>Abrir menu</span><span class="burger__lines" aria-hidden="true" data-v-5b192e6b><i data-v-5b192e6b></i><i data-v-5b192e6b></i><i data-v-5b192e6b></i></span></button></div><!----></header><main id="conteudo" class="article-page"><div class="container article-page__inner"><nav class="breadcrumbs" aria-label="Trilha de navegação"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Artigos</a><span aria-hidden="true">/</span><span aria-current="page">Mechas e iluminação</span></nav><header class="article-head"><p class="eyebrow">Mechas e iluminação</p><h1 class="article-head__title">Balayage, Babylights e Ombré Hair: qual a diferença e como escolher</h1><p class="lead article-head__lead">Entenda como funcionam balayage, babylights e ombré hair, para quais cabelos cada técnica é indicada e como planejar a manutenção no salão.</p><p class="article-meta"> Por Melyssa Finotti <span aria-hidden="true">·</span><time datetime="2026-11-06">6 de novembro de 2026</time><span aria-hidden="true">·</span> 4 min de leitura </p></header><figure class="article-cover"><picture><source type="image/avif" srcset="/images/mechas/mechas-loiro-longo-440.avif 440w, /images/mechas/mechas-loiro-longo-660.avif 660w, /images/mechas/mechas-loiro-longo-880.avif 880w" sizes="(max-width: 900px) 92vw, 900px"><source type="image/webp" srcset="/images/mechas/mechas-loiro-longo-440.webp 440w, /images/mechas/mechas-loiro-longo-660.webp 660w, /images/mechas/mechas-loiro-longo-880.webp 880w" sizes="(max-width: 900px) 92vw, 900px"><img src="/images/mechas/mechas-loiro-longo-880.webp" alt="Cabelo longo e ondulado com mechas loiras iluminadas" width="880" height="1100" fetchpriority="high" decoding="async"></picture></figure><div class="article-layout"><article class="article-body"><p>Quem busca um loiro mais natural ou uma mudança discreta já ouviu falar em balayage, babylights e ombré hair. As três técnicas clareiam o cabelo, mas partem de ideias diferentes — e o resultado depende tanto da execução quanto do histórico químico dos fios.</p>
 <p>Neste guia, explico o que diferencia cada técnica, para quem ela costuma funcionar melhor e o que avaliar antes de marcar o procedimento.</p>
